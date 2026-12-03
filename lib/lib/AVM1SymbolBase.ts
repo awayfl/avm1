@@ -112,7 +112,7 @@ export class AVM1SymbolBase<T extends DisplayObjectContainer> extends AVM1Object
 
 		release || assert(awayObject);
 		this.adaptee = awayObject;
-		this.node = AVM1Stage.avmStage.root.getNode(this.adaptee);
+		this.node = AVM1Stage.avmStage.getNode(this.adaptee);
 		const name = awayObject.name;
 		const parent = this.get_parent();
 		if (name && parent) {
@@ -419,7 +419,7 @@ export class AVM1SymbolBase<T extends DisplayObjectContainer> extends AVM1Object
 	public get_height() {
 		const box: Box = AVM1Stage.avmStage.pickPool
 			.getBoundsPicker(this.node)
-			.getBoxBounds(AVM1Stage.avmStage.root.getNode(this.adaptee.parent || AVM1Stage.avmStage.root));
+			.getBoxBounds(AVM1Stage.avmStage.getNode(this.adaptee.parent || AVM1Stage.avmStage.root));
 		return (box == null) ? 0 : toTwipFloor(box.height);
 	}
 
@@ -674,7 +674,7 @@ export class AVM1SymbolBase<T extends DisplayObjectContainer> extends AVM1Object
 	public get_width(): number {
 		const box: Box = AVM1Stage.avmStage.pickPool
 			.getBoundsPicker(this.node)
-			.getBoxBounds(AVM1Stage.avmStage.root.getNode(this.adaptee.parent || AVM1Stage.avmStage.root));
+			.getBoxBounds(AVM1Stage.avmStage.getNode(this.adaptee.parent || AVM1Stage.avmStage.root));
 
 		return (box == null) ? 0 : toTwipRound(box.width);
 	}
