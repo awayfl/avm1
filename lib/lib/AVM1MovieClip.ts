@@ -637,6 +637,8 @@ export class AVM1MovieClip extends AVM1SymbolBase<MovieClip> implements IMovieCl
 		}
 	}
 
+	public updateGraphics(): void {}
+
 	public executeScript(actionsBlocks: IFrameScript[]) {
 		AVM1MovieClip.currentMCAssetNameSpace = this.adaptee.assetNamespace;
 		AVM1TextField.syncQueedTextfields();
@@ -1719,7 +1721,7 @@ export class AVM1MovieClip extends AVM1SymbolBase<MovieClip> implements IMovieCl
 		}
 
 		this.isDragging = true;
-		const parentNode = stage.view.getNode(this.adaptee.parent);
+		const parentNode = stage.root.getNode(this.adaptee.parent);
 
 		const localX = stage.getLocalMouseX(parentNode);
 		const localY = stage.getLocalMouseY(parentNode);
@@ -1744,7 +1746,7 @@ export class AVM1MovieClip extends AVM1SymbolBase<MovieClip> implements IMovieCl
 		// PLZ, never set this! Because this damage a dragging when it started without event
 		//stage.mousePicker.dragNode = dragNode
 
-		const collision = stage.mousePicker.pickGroup.abstractions
+		const collision = stage.mousePicker.pickPool.abstractions
 			.getAbstraction<PickEntity>(dragNode)
 			.pickingCollision;
 
@@ -1767,7 +1769,7 @@ export class AVM1MovieClip extends AVM1SymbolBase<MovieClip> implements IMovieCl
 			return;
 		}
 
-		const parentNode = this._stage.view.getNode(this.adaptee.parent);
+		const parentNode = this._stage.root.getNode(this.adaptee.parent);
 
 		const localX = this._stage.getLocalMouseX(parentNode);
 		const localY = this._stage.getLocalMouseY(parentNode);
