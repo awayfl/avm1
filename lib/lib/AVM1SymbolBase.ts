@@ -417,9 +417,10 @@ export class AVM1SymbolBase<T extends DisplayObjectContainer> extends AVM1Object
 	}
 
 	public get_height() {
+		// include rendered stroke thickness
 		const box: Box = AVM1Stage.avmStage.pickPool
 			.getBoundsPicker(this.node)
-			.getBoxBounds(AVM1Stage.avmStage.getNode(this.adaptee.parent || AVM1Stage.avmStage.root));
+			.getBoxBounds(AVM1Stage.avmStage.getNode(this.adaptee.parent || AVM1Stage.avmStage.root), true);
 		return (box == null) ? 0 : toTwipFloor(box.height);
 	}
 
@@ -672,9 +673,10 @@ export class AVM1SymbolBase<T extends DisplayObjectContainer> extends AVM1Object
 	}
 
 	public get_width(): number {
+		// include rendered stroke thickness
 		const box: Box = AVM1Stage.avmStage.pickPool
 			.getBoundsPicker(this.node)
-			.getBoxBounds(AVM1Stage.avmStage.getNode(this.adaptee.parent || AVM1Stage.avmStage.root));
+			.getBoxBounds(AVM1Stage.avmStage.getNode(this.adaptee.parent || AVM1Stage.avmStage.root), true);
 
 		return (box == null) ? 0 : toTwipRound(box.width);
 	}
