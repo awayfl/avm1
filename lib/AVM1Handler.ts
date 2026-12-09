@@ -137,10 +137,11 @@ export class AVM1Handler implements IAVMHandler {
 
 	private onKeyEvent(event): void {
 
+		// release the clips collected for the previous event, even if nothing listens for this type
+		this._collectedDispatcher.length = 0;
 		if (!this.avm1Listener[event.type])
 			return;
 		// the correct order for stage-event on childs is children first, highest depth first
-		this._collectedDispatcher.length = 0;
 		let i: number = 0;
 		let child: DisplayObject;
 
@@ -204,10 +205,11 @@ export class AVM1Handler implements IAVMHandler {
 
 	public onMouseEvent(mouseEvent: EventBase) {
 
+		// release the clips collected for the previous event, even if nothing listens for this type
+		this._collectedDispatcher.length = 0;
 		if (!this.avm1Listener[mouseEvent.type])
 			return;
 		// the correct order for stage-event on childs is children first, highest depth first
-		this._collectedDispatcher.length = 0;
 		let i: number = 0;
 		let child: DisplayObject;
 		let len: number = this._avmStage.root.numChildren;
