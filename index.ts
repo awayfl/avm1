@@ -1,5 +1,5 @@
 
-console.debug("AwayFL - AVM1 - 0.2.185");
+console.debug("AwayFL - AVM1 - 0.2.186");
 
 export { AVM1Handler } from './lib/AVM1Handler';
 export { AVM1SceneGraphFactory } from './lib/AVM1SceneGraphFactory';
