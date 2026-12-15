@@ -327,6 +327,9 @@ export class AVM1ColorTransform extends AVM1Object {
 	}
 
 	public concat(second: AVM1ColorTransform): void {
+		if (!(second instanceof AVM1ColorTransform))
+			return;
+
 		this._adaptee.concat(second._adaptee);
 	}
 
