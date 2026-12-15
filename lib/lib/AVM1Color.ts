@@ -91,10 +91,7 @@ export class AVM1Color extends AVM1Object {
 			if (tf) {
 				const ct = this._targetAwayObject.transform.colorTransform;
 
-				ct.setTo(
-					tf._rawData[0], tf._rawData[1], tf._rawData[2], tf._rawData[3],
-					tf._rawData[4], tf._rawData[5], tf._rawData[6], tf._rawData[7]
-				);
+				ct.copyRawDataFrom(tf._rawData);
 				this._targetAwayObject.transform.invalidateColorTransform();
 				this._targetAwayObject.invalidate();
 				this._targetAwayObject._invalidateHierarchicalProperty(HierarchicalProperty.COLOR_TRANSFORM);

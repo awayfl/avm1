@@ -86,19 +86,18 @@ export function fromAVM1Object(v: AVM1Object): AVM1ColorTransform {
 }
 
 export function toAwayColorTransform(v: AVM1ColorTransform): ColorTransform {
-	const context = v.context;
 	if (!(v instanceof AVM1ColorTransform)) {
 		return new ColorTransform(1, 1, 1, 1, 0, 0, 0, 0);
 	}
 	return new ColorTransform(
-		alCoerceNumber(context, defaultTo(v._rawData[0], 1)),
-		alCoerceNumber(context, defaultTo(v._rawData[1], 1)),
-		alCoerceNumber(context, defaultTo(v._rawData[2], 1)),
-		alCoerceNumber(context, defaultTo(v._rawData[3], 1)),
-		alCoerceNumber(context, defaultTo(v._rawData[4], 0)),
-		alCoerceNumber(context, defaultTo(v._rawData[5], 0)),
-		alCoerceNumber(context, defaultTo(v._rawData[6], 0)),
-		alCoerceNumber(context, defaultTo(v._rawData[7], 0)));
+		v._rawData[0],
+		v._rawData[1],
+		v._rawData[2],
+		v._rawData[3],
+		v._rawData[4],
+		v._rawData[5],
+		v._rawData[6],
+		v._rawData[7]);
 }
 
 export function copyAS3ColorTransform(t: ColorTransform, v: AVM1ColorTransform) {
@@ -113,13 +112,14 @@ export function copyAS3ColorTransform(t: ColorTransform, v: AVM1ColorTransform) 
 }
 
 export class AVM1ColorTransform extends AVM1Object {
-	public _rawData: number[];
+	public _rawData: Float32Array;
 	constructor(context: AVM1Context,
 		redMultiplier: number = 1, greenMultiplier: number = 1, blueMultiplier: number = 1, alphaMultiplier: number = 1,
 		redOffset: number = 0, greenOffset: number = 0, blueOffset: number = 0, alphaOffset: number = 0) {
 		super(context);
-		this._rawData = [redMultiplier, greenMultiplier, blueMultiplier, alphaMultiplier,
-			redOffset, greenOffset, blueOffset, alphaOffset];
+		// AS2 constructor args can be any AVM1 value
+		this._rawData = new Float32Array([redMultiplier, greenMultiplier, blueMultiplier, alphaMultiplier,
+			redOffset, greenOffset, blueOffset, alphaOffset].map(v => alCoerceNumber(context, v)));
 		this.alPrototype = context.globals.ColorTransform.alGetPrototypeProperty();
 		alDefineObjectProperties(this, {
 			rgb: {
@@ -206,7 +206,7 @@ export class AVM1ColorTransform extends AVM1Object {
 	}
 
 	public setRedMultiplier(value: number) {
-		this._rawData[0] = value;
+		this._rawData[0] = alCoerceNumber(this.context, value);
 	}
 
 	public getGreenMultiplier(): number {
@@ -214,7 +214,7 @@ export class AVM1ColorTransform extends AVM1Object {
 	}
 
 	public setGreenMultiplier(value: number) {
-		this._rawData[1] = value;
+		this._rawData[1] = alCoerceNumber(this.context, value);
 	}
 
 	public getBlueMultiplier(): number {
@@ -222,7 +222,7 @@ export class AVM1ColorTransform extends AVM1Object {
 	}
 
 	public setBlueMultiplier(value: number) {
-		this._rawData[2] = value;
+		this._rawData[2] = alCoerceNumber(this.context, value);
 	}
 
 	public getAlphaMultiplier(): number {
@@ -230,7 +230,7 @@ export class AVM1ColorTransform extends AVM1Object {
 	}
 
 	public setAlphaMultiplier(value: number) {
-		this._rawData[3] = value;
+		this._rawData[3] = alCoerceNumber(this.context, value);
 	}
 
 	public getRedOffset(): number {
@@ -238,7 +238,7 @@ export class AVM1ColorTransform extends AVM1Object {
 	}
 
 	public setRedOffset(value: number) {
-		this._rawData[4] = value;
+		this._rawData[4] = alCoerceNumber(this.context, value);
 	}
 
 	public getGreenOffset(): number {
@@ -246,7 +246,7 @@ export class AVM1ColorTransform extends AVM1Object {
 	}
 
 	public setGreenOffset(value: number) {
-		this._rawData[5] = value;
+		this._rawData[5] = alCoerceNumber(this.context, value);
 	}
 
 	public getBlueOffset(): number {
@@ -254,7 +254,7 @@ export class AVM1ColorTransform extends AVM1Object {
 	}
 
 	public setBlueOffset(value: number) {
-		this._rawData[6] = value;
+		this._rawData[6] = alCoerceNumber(this.context, value);
 	}
 
 	public getAlphaOffset(): number {
@@ -262,7 +262,7 @@ export class AVM1ColorTransform extends AVM1Object {
 	}
 
 	public setAlphaOffset(value: number) {
-		this._rawData[7] = value;
+		this._rawData[7] = alCoerceNumber(this.context, value);
 	}
 
 	public getRM(): number {
@@ -270,7 +270,7 @@ export class AVM1ColorTransform extends AVM1Object {
 	}
 
 	public setRM(value: number) {
-		this._rawData[0] = value / 100;
+		this._rawData[0] = alCoerceNumber(this.context, value) / 100;
 	}
 
 	public getGM(): number {
@@ -278,7 +278,7 @@ export class AVM1ColorTransform extends AVM1Object {
 	}
 
 	public setGM(value: number) {
-		this._rawData[1] = value / 100;
+		this._rawData[1] = alCoerceNumber(this.context, value) / 100;
 	}
 
 	public getBM(): number {
@@ -286,7 +286,7 @@ export class AVM1ColorTransform extends AVM1Object {
 	}
 
 	public setBM(value: number) {
-		this._rawData[2] = value / 100;
+		this._rawData[2] = alCoerceNumber(this.context, value) / 100;
 	}
 
 	public getAM(): number {
@@ -294,7 +294,7 @@ export class AVM1ColorTransform extends AVM1Object {
 	}
 
 	public setAM(value: number) {
-		this._rawData[3] = value / 100;
+		this._rawData[3] = alCoerceNumber(this.context, value) / 100;
 	}
 
 	public getRO(): number {
@@ -302,7 +302,7 @@ export class AVM1ColorTransform extends AVM1Object {
 	}
 
 	public setRO(value: number) {
-		this._rawData[4] = value;
+		this._rawData[4] = alCoerceNumber(this.context, value);
 	}
 
 	public getGO(): number {
@@ -310,7 +310,7 @@ export class AVM1ColorTransform extends AVM1Object {
 	}
 
 	public setGO(value: number) {
-		this._rawData[5] = value;
+		this._rawData[5] = alCoerceNumber(this.context, value);
 	}
 
 	public getBO(): number {
@@ -318,7 +318,7 @@ export class AVM1ColorTransform extends AVM1Object {
 	}
 
 	public setBO(value: number) {
-		this._rawData[6] = value;
+		this._rawData[6] = alCoerceNumber(this.context, value);
 	}
 
 	public getAO(): number {
@@ -326,7 +326,7 @@ export class AVM1ColorTransform extends AVM1Object {
 	}
 
 	public setAO(value: number) {
-		this._rawData[7] = value;
+		this._rawData[7] = alCoerceNumber(this.context, value);
 	}
 
 	public getRgb(): number {
@@ -334,7 +334,7 @@ export class AVM1ColorTransform extends AVM1Object {
 	}
 
 	public setRgb(rgb: number) {
-		const argb: number[] = ColorUtils.float32ColorToARGB(rgb);
+		const argb: number[] = ColorUtils.float32ColorToARGB(alCoerceNumber(this.context, rgb));
 
 		this._rawData[4] = argb[1];  //(value >> 16) & 0xFF;
 		this._rawData[5] = argb[2];  //(value >> 8) & 0xFF;
