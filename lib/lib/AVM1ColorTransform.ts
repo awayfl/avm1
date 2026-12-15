@@ -15,9 +15,9 @@
  */
 
 //module Shumway.AVM1.Lib {
-import { alCoerceNumber, alDefineObjectProperties } from '../runtime';
+import { alCoerceNumber, alToNumber, alDefineObjectProperties } from '../runtime';
 import { AVM1Context } from '../context';
-import { ColorTransform, ColorUtils } from '@awayjs/core';
+import { ColorTransform } from '@awayjs/core';
 import { AVM1Object } from '../runtime/AVM1Object';
 import { AVM1Function } from '../runtime/AVM1Function';
 
@@ -89,37 +89,25 @@ export function toAwayColorTransform(v: AVM1ColorTransform): ColorTransform {
 	if (!(v instanceof AVM1ColorTransform)) {
 		return new ColorTransform(1, 1, 1, 1, 0, 0, 0, 0);
 	}
-	return new ColorTransform(
-		v._rawData[0],
-		v._rawData[1],
-		v._rawData[2],
-		v._rawData[3],
-		v._rawData[4],
-		v._rawData[5],
-		v._rawData[6],
-		v._rawData[7]);
+	return v._adaptee.clone();
 }
 
 export function copyAS3ColorTransform(t: ColorTransform, v: AVM1ColorTransform) {
-	v._rawData[0] = t.redMultiplier;
-	v._rawData[1] = t.greenMultiplier;
-	v._rawData[2] = t.blueMultiplier;
-	v._rawData[3] = t.alphaMultiplier;
-	v._rawData[4] = t.redOffset;
-	v._rawData[5] = t.greenOffset;
-	v._rawData[6] = t.blueOffset;
-	v._rawData[7] = t.alphaOffset;
+	v._adaptee.copyFrom(t);
 }
 
 export class AVM1ColorTransform extends AVM1Object {
-	public _rawData: Float32Array;
+	public _adaptee: ColorTransform;
 	constructor(context: AVM1Context,
 		redMultiplier: number = 1, greenMultiplier: number = 1, blueMultiplier: number = 1, alphaMultiplier: number = 1,
 		redOffset: number = 0, greenOffset: number = 0, blueOffset: number = 0, alphaOffset: number = 0) {
 		super(context);
 		// AS2 constructor args can be any AVM1 value
-		this._rawData = new Float32Array([redMultiplier, greenMultiplier, blueMultiplier, alphaMultiplier,
-			redOffset, greenOffset, blueOffset, alphaOffset].map(v => alCoerceNumber(context, v)));
+		this._adaptee = new ColorTransform(
+			alCoerceNumber(context, redMultiplier), alCoerceNumber(context, greenMultiplier),
+			alCoerceNumber(context, blueMultiplier), alCoerceNumber(context, alphaMultiplier),
+			alCoerceNumber(context, redOffset), alCoerceNumber(context, greenOffset),
+			alCoerceNumber(context, blueOffset), alCoerceNumber(context, alphaOffset));
 		this.alPrototype = context.globals.ColorTransform.alGetPrototypeProperty();
 		alDefineObjectProperties(this, {
 			rgb: {
@@ -202,152 +190,143 @@ export class AVM1ColorTransform extends AVM1Object {
 	}
 
 	public getRedMultiplier(): number {
-		return this._rawData[0];
+		return this._adaptee.redMultiplier;
 	}
 
 	public setRedMultiplier(value: number) {
-		this._rawData[0] = alCoerceNumber(this.context, value);
+		this._adaptee.redMultiplier = alToNumber(this.context, value);
 	}
 
 	public getGreenMultiplier(): number {
-		return this._rawData[1];
+		return this._adaptee.greenMultiplier;
 	}
 
 	public setGreenMultiplier(value: number) {
-		this._rawData[1] = alCoerceNumber(this.context, value);
+		this._adaptee.greenMultiplier = alToNumber(this.context, value);
 	}
 
 	public getBlueMultiplier(): number {
-		return this._rawData[2];
+		return this._adaptee.blueMultiplier;
 	}
 
 	public setBlueMultiplier(value: number) {
-		this._rawData[2] = alCoerceNumber(this.context, value);
+		this._adaptee.blueMultiplier = alToNumber(this.context, value);
 	}
 
 	public getAlphaMultiplier(): number {
-		return this._rawData[3];
+		return this._adaptee.alphaMultiplier;
 	}
 
 	public setAlphaMultiplier(value: number) {
-		this._rawData[3] = alCoerceNumber(this.context, value);
+		this._adaptee.alphaMultiplier = alToNumber(this.context, value);
 	}
 
 	public getRedOffset(): number {
-		return this._rawData[4];
+		return this._adaptee.redOffset;
 	}
 
 	public setRedOffset(value: number) {
-		this._rawData[4] = alCoerceNumber(this.context, value);
+		this._adaptee.redOffset = alToNumber(this.context, value);
 	}
 
 	public getGreenOffset(): number {
-		return this._rawData[5];
+		return this._adaptee.greenOffset;
 	}
 
 	public setGreenOffset(value: number) {
-		this._rawData[5] = alCoerceNumber(this.context, value);
+		this._adaptee.greenOffset = alToNumber(this.context, value);
 	}
 
 	public getBlueOffset(): number {
-		return this._rawData[6];
+		return this._adaptee.blueOffset;
 	}
 
 	public setBlueOffset(value: number) {
-		this._rawData[6] = alCoerceNumber(this.context, value);
+		this._adaptee.blueOffset = alToNumber(this.context, value);
 	}
 
 	public getAlphaOffset(): number {
-		return this._rawData[7];
+		return this._adaptee.alphaOffset;
 	}
 
 	public setAlphaOffset(value: number) {
-		this._rawData[7] = alCoerceNumber(this.context, value);
+		this._adaptee.alphaOffset = alToNumber(this.context, value);
 	}
 
 	public getRM(): number {
-		return this._rawData[0] * 100;
+		return this._adaptee.redMultiplier * 100;
 	}
 
 	public setRM(value: number) {
-		this._rawData[0] = alCoerceNumber(this.context, value) / 100;
+		this._adaptee.redMultiplier = alToNumber(this.context, value) / 100;
 	}
 
 	public getGM(): number {
-		return this._rawData[1] * 100;
+		return this._adaptee.greenMultiplier * 100;
 	}
 
 	public setGM(value: number) {
-		this._rawData[1] = alCoerceNumber(this.context, value) / 100;
+		this._adaptee.greenMultiplier = alToNumber(this.context, value) / 100;
 	}
 
 	public getBM(): number {
-		return this._rawData[2] * 100;
+		return this._adaptee.blueMultiplier * 100;
 	}
 
 	public setBM(value: number) {
-		this._rawData[2] = alCoerceNumber(this.context, value) / 100;
+		this._adaptee.blueMultiplier = alToNumber(this.context, value) / 100;
 	}
 
 	public getAM(): number {
-		return this._rawData[3] * 100;
+		return this._adaptee.alphaMultiplier * 100;
 	}
 
 	public setAM(value: number) {
-		this._rawData[3] = alCoerceNumber(this.context, value) / 100;
+		this._adaptee.alphaMultiplier = alToNumber(this.context, value) / 100;
 	}
 
 	public getRO(): number {
-		return this._rawData[4];
+		return this._adaptee.redOffset;
 	}
 
 	public setRO(value: number) {
-		this._rawData[4] = alCoerceNumber(this.context, value);
+		this._adaptee.redOffset = alToNumber(this.context, value);
 	}
 
 	public getGO(): number {
-		return this._rawData[5];
+		return this._adaptee.greenOffset;
 	}
 
 	public setGO(value: number) {
-		this._rawData[5] = alCoerceNumber(this.context, value);
+		this._adaptee.greenOffset = alToNumber(this.context, value);
 	}
 
 	public getBO(): number {
-		return this._rawData[6];
+		return this._adaptee.blueOffset;
 	}
 
 	public setBO(value: number) {
-		this._rawData[6] = alCoerceNumber(this.context, value);
+		this._adaptee.blueOffset = alToNumber(this.context, value);
 	}
 
 	public getAO(): number {
-		return this._rawData[7];
+		return this._adaptee.alphaOffset;
 	}
 
 	public setAO(value: number) {
-		this._rawData[7] = alCoerceNumber(this.context, value);
+		this._adaptee.alphaOffset = alToNumber(this.context, value);
 	}
 
 	public getRgb(): number {
-		return ((this._rawData[4] << 16) | (this._rawData[5] << 8) | this._rawData[6]);
+		return this._adaptee.color;
 	}
 
 	public setRgb(rgb: number) {
-		const argb: number[] = ColorUtils.float32ColorToARGB(alCoerceNumber(this.context, rgb));
-
-		this._rawData[4] = argb[1];  //(value >> 16) & 0xFF;
-		this._rawData[5] = argb[2];  //(value >> 8) & 0xFF;
-		this._rawData[6] = argb[3];  //value & 0xFF;
-
-		this._rawData[0] = 0;
-		this._rawData[1] = 0;
-		this._rawData[2] = 0;
+		this._adaptee.color = alToNumber(this.context, rgb);
 	}
 
 	public concat(second: AVM1ColorTransform): void {
-		console.warn('AVM1ColorTransform concat is not implemented');
-		//this._ctAdaptee.concat(second._ctAdaptee);
+		this._adaptee.concat(second._adaptee);
 	}
 
 	public _toString(): string {
@@ -355,9 +334,9 @@ export class AVM1ColorTransform extends AVM1Object {
 	}
 
 	static fromAwayColorTransform(context: AVM1Context, t: ColorTransform): AVM1ColorTransform  {
-		return new AVM1ColorTransform(context,
-			t.redMultiplier, t.greenMultiplier, t.blueMultiplier, t.alphaMultiplier,
-			t.redOffset, t.greenOffset, t.blueOffset, t.alphaOffset);
+		const ct = new AVM1ColorTransform(context);
+		ct._adaptee.copyFrom(t);
+		return ct;
 	}
 }
 
