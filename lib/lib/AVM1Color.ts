@@ -89,14 +89,9 @@ export class AVM1Color extends AVM1Object {
 				}
 			}
 			if (tf) {
-				this._targetAwayObject.transform.colorTransform._rawData[0] = tf._rawData[0];
-				this._targetAwayObject.transform.colorTransform._rawData[1] = tf._rawData[1];
-				this._targetAwayObject.transform.colorTransform._rawData[2] = tf._rawData[2];
-				this._targetAwayObject.transform.colorTransform._rawData[3] = tf._rawData[3];
-				this._targetAwayObject.transform.colorTransform._rawData[4] = tf._rawData[4];
-				this._targetAwayObject.transform.colorTransform._rawData[5] = tf._rawData[5];
-				this._targetAwayObject.transform.colorTransform._rawData[6] = tf._rawData[6];
-				this._targetAwayObject.transform.colorTransform._rawData[7] = tf._rawData[7];
+				const ct = this._targetAwayObject.transform.colorTransform;
+
+				ct.copyFrom(tf._adaptee);
 				this._targetAwayObject.transform.invalidateColorTransform();
 				this._targetAwayObject.invalidate();
 				this._targetAwayObject._invalidateHierarchicalProperty(HierarchicalProperty.COLOR_TRANSFORM);
