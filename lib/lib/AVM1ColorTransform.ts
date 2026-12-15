@@ -99,11 +99,12 @@ export function copyAS3ColorTransform(t: ColorTransform, v: AVM1ColorTransform) 
 export class AVM1ColorTransform extends AVM1Object {
 	public _adaptee: ColorTransform;
 	constructor(context: AVM1Context,
-		redMultiplier: number = 1, greenMultiplier: number = 1, blueMultiplier: number = 1, alphaMultiplier: number = 1,
-		redOffset: number = 0, greenOffset: number = 0, blueOffset: number = 0, alphaOffset: number = 0) {
+		redMultiplier: number | ColorTransform = 1, greenMultiplier: number = 1, blueMultiplier: number = 1,
+		alphaMultiplier: number = 1, redOffset: number = 0, greenOffset: number = 0, blueOffset: number = 0,
+		alphaOffset: number = 0) {
 		super(context);
 		// AS2 constructor args can be any AVM1 value
-		this._adaptee = new ColorTransform(
+		this._adaptee = (redMultiplier instanceof ColorTransform) ? redMultiplier : new ColorTransform(
 			alCoerceNumber(context, redMultiplier), alCoerceNumber(context, greenMultiplier),
 			alCoerceNumber(context, blueMultiplier), alCoerceNumber(context, alphaMultiplier),
 			alCoerceNumber(context, redOffset), alCoerceNumber(context, greenOffset),
@@ -334,9 +335,7 @@ export class AVM1ColorTransform extends AVM1Object {
 	}
 
 	static fromAwayColorTransform(context: AVM1Context, t: ColorTransform): AVM1ColorTransform  {
-		const ct = new AVM1ColorTransform(context);
-		ct._adaptee.copyFrom(t);
-		return ct;
+		return new AVM1ColorTransform(context, t.clone());
 	}
 }
 
